@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{%block content%}
+{% import "_macros.html" as macros %}
+<form action="/login" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {{ macros.datos(form.user) }}
+    {{ macros.datos(form.password) }}
+
+    <button class="btn btn-primary" type="submit">Iniciar Sesion</button>
+</form>
+{%endblock%}
